@@ -1,9 +1,10 @@
-const CACHE_NAME = 'bilet-zdzit-v5';
+const CACHE_NAME = 'bilet-zdzit-v8';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './qr-mobilet-pl.svg'
+  './qr-mobilet-pl.svg',
+  './test/sgtw/V/index.html'
 ];
 
 self.addEventListener('install', (event) => {
