@@ -2,8 +2,12 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ekran telefonu z animowanym logo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1379FF">
+  <title>Bilet ZDZiT</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,36 +16,36 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100%;
       background-color: #ffffff;
+      overflow-x: hidden;
     }
 
-    /* Obudowa telefonu */
+    /* Pełnoekranowy kontener dopasowany do ekranu telefonu */
     .phone-frame {
-      width: 340px;
-      height: 680px;
+      width: 100%;
+      min-height: 100dvh;
       background-color: #ffffff;
-      border: 12px solid #1e1e24;
-      border-radius: 42px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       position: relative;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     /* Górny pasek nawigacji (Navbar) */
     .navbar {
       background: #1379FF;
       color: #ffffff;
-      padding: 28px 16px 14px 16px;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px 16px;
       display: flex;
       align-items: center;
       flex-shrink: 0;
+      position: sticky;
+      top: 0;
       z-index: 2;
     }
 
@@ -70,20 +74,11 @@
       margin-right: 6px;
     }
 
-    /* Obszar przewijany wewnątrz ekranu telefonu */
+    /* Obszar treści dopasowany do szerokości telefonu */
     .scrollable-area {
       flex: 1;
-      overflow-y: auto;
+      width: 100%;
       background-color: #ffffff;
-    }
-
-    /* Ukrycie paska przewijania dla zachowania czystego wyglądu */
-    .scrollable-area::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollable-area {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
     }
 
     /* Pasek z animowaną ikoną — odstęp 4px góra/dół */
@@ -119,19 +114,20 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 12px 16px;
+      padding: 16px;
       background-color: #ffffff;
     }
 
     .qr-code {
-      width: 190px;
-      height: 190px;
+      width: min(52vw, 230px);
+      height: auto;
+      aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
       transform: scale(1.1);
     }
 
-    /* Licznik czasu pozostaje wyrównany do prawej */
+    /* Licznik czasu po prawej */
     .timer-row {
       display: flex;
       justify-content: flex-end;
@@ -191,7 +187,7 @@
       </button>
     </header>
 
-    <!-- Przewijana zawartość ekranu -->
+    <!-- Zawartość ekranu -->
     <div class="scrollable-area">
       <!-- Górna animowana ikona -->
       <div class="logo-ticker">
