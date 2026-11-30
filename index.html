@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#1379FF">
+  <link rel="manifest" href="manifest.json">
   <title>Bilet ZDZiT</title>
   <style>
     * {
@@ -23,7 +24,6 @@
       overflow-x: hidden;
     }
 
-    /* Pełnoekranowy kontener dopasowany do ekranu telefonu */
     .phone-frame {
       width: 100%;
       min-height: 100dvh;
@@ -36,7 +36,6 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Górny pasek nawigacji (Navbar) */
     .navbar {
       background: #1379FF;
       color: #ffffff;
@@ -49,7 +48,6 @@
       z-index: 2;
     }
 
-    /* Przycisk powrotu (strzałka + tekst) */
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -74,14 +72,12 @@
       margin-right: 6px;
     }
 
-    /* Obszar treści dopasowany do szerokości telefonu */
     .scrollable-area {
       flex: 1;
       width: 100%;
       background-color: #ffffff;
     }
 
-    /* Pasek z animowaną ikoną — odstęp 4px góra/dół */
     .logo-ticker {
       width: 100%;
       background-color: #ffffff;
@@ -109,7 +105,6 @@
       }
     }
 
-    /* Kontener na kod QR */
     .qr-container {
       display: flex;
       justify-content: center;
@@ -127,7 +122,6 @@
       transform: scale(1.1);
     }
 
-    /* Licznik czasu po prawej */
     .timer-row {
       display: flex;
       justify-content: flex-end;
@@ -144,7 +138,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Sekcja z danymi biletu wyrównana do lewej */
     .ticket-details {
       padding: 4px 16px 6px 12px;
       text-align: left;
@@ -177,7 +170,6 @@
 <body>
 
   <div class="phone-frame">
-    <!-- Niebieski pasek nawigacji -->
     <header class="navbar">
       <button class="back-btn" onclick="history.back()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -187,9 +179,7 @@
       </button>
     </header>
 
-    <!-- Zawartość ekranu -->
     <div class="scrollable-area">
-      <!-- Górna animowana ikona -->
       <div class="logo-ticker">
         <img 
           src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
@@ -198,7 +188,6 @@
         >
       </div>
 
-      <!-- Kod QR -->
       <div class="qr-container">
         <img 
           src="qr-mobilet-pl.svg" 
@@ -207,12 +196,10 @@
         >
       </div>
 
-      <!-- Czerwony licznik czasu 00:00 po prawej -->
       <div class="timer-row">
         <span class="time-counter">00:00</span>
       </div>
 
-      <!-- Dane biletu nad dolnym logo (wyrównane do lewej) -->
       <div class="ticket-details">
         <div class="detail-group">
           <div class="detail-label">nazwa:</div>
@@ -265,7 +252,6 @@
         </div>
       </div>
 
-      <!-- Dolna zsynchronizowana ikona -->
       <div class="logo-ticker">
         <img 
           src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
@@ -274,7 +260,6 @@
         >
       </div>
 
-      <!-- Dane biletu pod dolnym logo (wyrównane do lewej) -->
       <div class="ticket-details bottom-part">
         <div class="detail-group">
           <div class="detail-label">cena:</div>
@@ -289,5 +274,12 @@
     </div>
   </div>
 
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
 </body>
 </html>
