@@ -34,7 +34,263 @@
       padding-right: env(safe-area-inset-right);
     }
 
-    /* Górny pasek nawigacji — zawsze przyklejony u góry */
+    .view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* ========== 1. EKRAN GŁÓWNY (SIATKA 2x2) ========== */
+    .home-header {
+      background-color: #1665B8;
+      color: #ffffff;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 12px 14px;
+      flex-shrink: 0;
+    }
+
+    .home-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .balance-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .balance-amount-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .balance-label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .tiles-grid {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      background-color: #ffffff;
+    }
+
+    .tile-btn {
+      background-color: #C4161C;
+      color: #ffffff;
+      border: none;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tile-btn span {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* ========== 2. KOMUNIKACJA MIEJSKA + HISTORIA ========== */
+    .sub-header {
+      background-color: #1665B8;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sub-top-bar {
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-back-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: #1665B8;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 11px 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .sub-content {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      background-color: #ffffff;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .city-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .city-row:active {
+      background-color: #f3f4f6;
+    }
+
+    .city-icon-box {
+      width: 34px;
+      height: 30px;
+      background-color: #C4161C;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .city-name {
+      font-size: 18px;
+      color: #111111;
+      font-weight: 400;
+    }
+
+    .history-date-banner {
+      background-color: #A8A8A8;
+      color: #ffffff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 5px 10px;
+    }
+
+    .history-ticket-item {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      background-color: #ffffff;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .history-ticket-item:active {
+      background-color: #f9fafb;
+    }
+
+    .history-green-stripe {
+      width: 8px;
+      background-color: #2E7D32;
+      flex-shrink: 0;
+    }
+
+    .history-ticket-body {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .history-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .history-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    /* ========== 3. EKRAN SZCZEGÓŁÓW BILETU ========== */
     .navbar {
       background: #1379FF;
       color: #ffffff;
@@ -69,7 +325,6 @@
       margin-right: 6px;
     }
 
-    /* Powiększony obszar przewijany */
     .scrollable-area {
       flex: 1 1 0;
       min-height: 0;
@@ -120,7 +375,8 @@
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
-      transform: scale(1.1);
+      /* Powiększony o dodatkowe 10% względem poprzedniego scale(1.1) */
+      transform: scale(1.21);
     }
 
     .timer-row {
@@ -165,117 +421,366 @@
       color: #111111;
       font-weight: 500;
       line-height: 1.35;
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
 <body>
 
   <div class="phone-frame">
-    <header class="navbar">
-      <button class="back-btn" onclick="history.back()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-        <span>Wróć</span>
-      </button>
-    </header>
+    <!-- EKRAN 1: WYBÓR KATEGORII -->
+    <section id="view-home" class="view active">
+      <header class="home-header">
+        <div class="home-top-bar">
+          <button class="icon-btn" type="button" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
 
-    <div class="scrollable-area">
-      <div class="logo-ticker">
-        <img 
-          src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
-          alt="Logo ZDZiT" 
-          class="moving-logo"
-        >
+          <div class="brand-logo">moBILET</div>
+
+          <button class="icon-btn" type="button" aria-label="Ulubione">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <div class="balance-box">
+          <div class="balance-amount-row">
+            <span>0,00 PLN</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+          </div>
+          <span class="balance-label">Stan konta</span>
+        </div>
+      </header>
+
+      <main class="tiles-grid">
+        <button class="tile-btn" type="button" aria-label="Płatne parkowanie">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+            <rect x="10" y="10" width="44" height="44" rx="5"></rect>
+            <path d="M25 44V20h10a7 7 0 0 1 0 14H25" stroke-width="3.5"></path>
+          </svg>
+          <span>płatne<br>parkowanie</span>
+        </button>
+
+        <button class="tile-btn" type="button" onclick="openView('view-city')">
+          <svg width="64" height="54" viewBox="0 0 72 56" fill="currentColor">
+            <rect x="8" y="6" width="56" height="36" rx="7"></rect>
+            <rect x="13" y="11" width="46" height="17" rx="3" fill="#C4161C"></rect>
+            <circle cx="20" cy="35" r="3" fill="#C4161C"></circle>
+            <circle cx="52" cy="35" r="3" fill="#C4161C"></circle>
+            <rect x="15" y="42" width="8" height="7" rx="2"></rect>
+            <rect x="49" y="42" width="8" height="7" rx="2"></rect>
+          </svg>
+          <span>komunikacja<br>miejska</span>
+        </button>
+
+        <button class="tile-btn" type="button" aria-label="Komunikacja dalekobieżna">
+          <svg width="60" height="56" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M18 10h28c5 0 8 4 8 9v23c0 4-3 7-7 7l3 5h-5l-3-5H22l-3 5h-5l3-5c-4 0-7-3-7-7V19c0-5 3-9 8-9z"></path>
+            <rect x="15" y="16" width="34" height="15" rx="3" fill="#C4161C"></rect>
+            <circle cx="20" cy="37" r="3" fill="#C4161C"></circle>
+            <circle cx="44" cy="37" r="3" fill="#C4161C"></circle>
+          </svg>
+          <span>komunikacja<br>dalekobieżna</span>
+        </button>
+
+        <button class="tile-btn" type="button" aria-label="Doładuj konto">
+          <svg width="60" height="54" viewBox="0 0 64 56" fill="currentColor">
+            <ellipse cx="24" cy="34" rx="12" ry="5"></ellipse>
+            <ellipse cx="24" cy="28" rx="12" ry="5" fill="#C4161C" stroke="currentColor" stroke-width="2.5"></ellipse>
+            <ellipse cx="40" cy="38" rx="12" ry="5"></ellipse>
+            <ellipse cx="40" cy="32" rx="12" ry="5" fill="#C4161C" stroke="currentColor" stroke-width="2.5"></ellipse>
+            <circle cx="38" cy="15" r="8"></circle>
+            <path d="M38 11v8M34 15h8" stroke="#C4161C" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <span>doładuj konto</span>
+        </button>
+      </main>
+    </section>
+
+    <!-- EKRAN 2: KOMUNIKACJA MIEJSKA + HISTORIA -->
+    <section id="view-city" class="view">
+      <header class="sub-header">
+        <div class="sub-top-bar">
+          <button class="sub-back-group" type="button" onclick="openView('view-home')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Wróć</span>
+          </button>
+
+          <div id="city-top-right-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="13" width="4" height="8"></rect>
+              <rect x="9" y="7" width="4" height="14"></rect>
+              <rect x="15" y="10" width="4" height="11"></rect>
+              <circle cx="19" cy="6" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tabs-bar">
+          <button id="tab-btn-komunikacja" class="tab-btn active" type="button" onclick="switchSubTab('komunikacja')">
+            Komunikacja
+          </button>
+          <button id="tab-btn-historia" class="tab-btn" type="button" onclick="switchSubTab('historia')">
+            Historia
+          </button>
+        </div>
+      </header>
+
+      <div class="sub-content">
+        <div id="panel-komunikacja" class="tab-panel active">
+          <button class="city-row" type="button" onclick="switchSubTab('historia')">
+            <span class="city-icon-box">
+              <svg width="22" height="18" viewBox="0 0 28 20" fill="currentColor">
+                <rect x="2" y="2" width="24" height="13" rx="2.5"></rect>
+                <rect x="4.5" y="4.5" width="19" height="6" rx="1" fill="#C4161C"></rect>
+                <circle cx="7" cy="12.5" r="1.4" fill="#C4161C"></circle>
+                <circle cx="21" cy="12.5" r="1.4" fill="#C4161C"></circle>
+              </svg>
+            </span>
+            <span class="city-name">Olsztyn ZDZiT</span>
+          </button>
+        </div>
+
+        <div id="panel-historia" class="tab-panel">
+          <div id="history-date-banner" class="history-date-banner">30 listopada 2026</div>
+          <button class="history-ticket-item" type="button" onclick="openView('view-ticket')">
+            <div class="history-green-stripe"></div>
+            <div class="history-ticket-body">
+              <div class="history-title">30-dniowy imienny ulgowy 50% - strefa 2</div>
+              <div id="history-sub-date" class="history-sub">ZDZiT w Olsztynie 30.12.2026r.</div>
+              <div class="history-price">50,00 PLN</div>
+            </div>
+          </button>
+        </div>
       </div>
+    </section>
 
-      <div class="qr-container">
-        <img 
-          src="qr-mobilet-pl.svg" 
-          alt="Kod QR moBILET" 
-          class="qr-code"
-        >
+    <!-- EKRAN 3: SZCZEGÓŁY BILETU -->
+    <section id="view-ticket" class="view">
+      <header class="navbar">
+        <button class="back-btn" type="button" onclick="openView('view-city'); switchSubTab('historia');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Wróć</span>
+        </button>
+      </header>
+
+      <div class="scrollable-area">
+        <div class="logo-ticker">
+          <img 
+            src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
+            alt="Logo ZDZiT" 
+            class="moving-logo"
+          >
+        </div>
+
+        <div class="qr-container">
+          <img 
+            src="qr-mobilet-pl.svg" 
+            alt="Kod QR moBILET" 
+            class="qr-code"
+          >
+        </div>
+
+        <div class="timer-row">
+          <span id="red-countdown" class="time-counter">30:00:00:00</span>
+        </div>
+
+        <div class="ticket-details">
+          <div class="detail-group">
+            <div class="detail-label">nazwa:</div>
+            <div class="detail-value">ZDZiT w Olsztynie</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">Bilet:</div>
+            <div class="detail-value">30-dniowy imienny ulgowy 50% - strefa 2</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">dowód tożsamości:</div>
+            <div class="detail-value">4767</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">czas skasowania:</div>
+            <div id="val-stamped" class="detail-value">01.12.2026r.</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">czas ważności:</div>
+            <div id="val-elapsed" class="detail-value">00:00:00:00</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">ważny do:</div>
+            <div id="val-valid-to" class="detail-value">30.12.2026r.</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">numer bieżący:</div>
+            <div class="detail-value">684421907</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">imię i nazwisko:</div>
+            <div class="detail-value">olaf bis</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">ważny od:</div>
+            <div id="val-valid-from" class="detail-value">01.12.2026</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">numer kontrolny:</div>
+            <div class="detail-value">16687</div>
+          </div>
+        </div>
+
+        <div class="logo-ticker">
+          <img 
+            src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
+            alt="Logo ZDZiT" 
+            class="moving-logo"
+          >
+        </div>
+
+        <div class="ticket-details bottom-part">
+          <div class="detail-group">
+            <div class="detail-label">cena:</div>
+            <div class="detail-value">50.00 PLN</div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">czas zakupu:</div>
+            <div id="val-purchased" class="detail-value">30.11.2026r. 20:54:25</div>
+          </div>
+        </div>
       </div>
-
-      <div class="timer-row">
-        <span class="time-counter">00:00</span>
-      </div>
-
-      <div class="ticket-details">
-        <div class="detail-group">
-          <div class="detail-label">nazwa:</div>
-          <div class="detail-value">ZDZiT w Olsztynie</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">Bilet:</div>
-          <div class="detail-value">30-dniowy imienny ulgowy 50% - strefa 2</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">dowód tożsamości:</div>
-          <div class="detail-value">4767</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">czas skasowania:</div>
-          <div class="detail-value">01.12.2026r.</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">czas ważności:</div>
-          <div class="detail-value">29:23:58:25</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">ważny do:</div>
-          <div class="detail-value">30.12.2026r.</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">numer bieżący:</div>
-          <div class="detail-value">684421907</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">imię i nazwisko:</div>
-          <div class="detail-value">olaf bis</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">ważny od:</div>
-          <div class="detail-value">01.12.2026</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">numer kontrolny:</div>
-          <div class="detail-value">16687</div>
-        </div>
-      </div>
-
-      <div class="logo-ticker">
-        <img 
-          src="https://images.seeklogo.com/logo-png/44/1/zdzit-logo-png_seeklogo-448542.png" 
-          alt="Logo ZDZiT" 
-          class="moving-logo"
-        >
-      </div>
-
-      <div class="ticket-details bottom-part">
-        <div class="detail-group">
-          <div class="detail-label">cena:</div>
-          <div class="detail-value">50.00 PLN</div>
-        </div>
-
-        <div class="detail-group">
-          <div class="detail-label">czas zakupu:</div>
-          <div class="detail-value">30.11.2026r. 20:54:25</div>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 
   <script>
+    function pad2(num) {
+      return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+    }
+
+    function formatDate(date) {
+      return `${pad2(date.getDate())}.${pad2(date.getMonth() + 1)}.${date.getFullYear()}`;
+    }
+
+    function formatDuration(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return `${pad2(days)}:${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+    }
+
+    const POLISH_MONTHS_GEN = [
+      'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+      'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'
+    ];
+
+    function updateTicketDatesAndTimers() {
+      const now = new Date();
+      // Pierwszy dzień bieżącego miesiąca o 00:00:00
+      const startOfPeriod = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+      // Pełne 30 dni (30 * 24h) od 1. dnia miesiąca
+      const durationMs = 30 * 24 * 60 * 60 * 1000;
+      const endOfPeriod = new Date(startOfPeriod.getTime() + durationMs);
+      // Data kalendarzowa "ważny do" (30. dzień okresu, tj. +29 dni od 1. dnia miesiąca)
+      const validToDate = new Date(now.getFullYear(), now.getMonth(), 30, 23, 59, 59, 0);
+      // Dzień zakupu (dzień przed 1. dniem miesiąca)
+      const purchaseDate = new Date(now.getFullYear(), now.getMonth(), 0, 20, 54, 25, 0);
+
+      const validFromStr = formatDate(startOfPeriod);
+      const validToStr = `${formatDate(validToDate)}r.`;
+
+      document.getElementById('val-valid-from').textContent = validFromStr;
+      document.getElementById('val-stamped').textContent = `${validFromStr}r.`;
+      document.getElementById('val-valid-to').textContent = validToStr;
+      document.getElementById('val-purchased').textContent = `${formatDate(purchaseDate)}r. 20:54:25`;
+
+      // Aktualizacja dat w zakładce Historia
+      document.getElementById('history-sub-date').textContent = `ZDZiT w Olsztynie ${validToStr}`;
+      document.getElementById('history-date-banner').textContent =
+        `${purchaseDate.getDate()} ${POLISH_MONTHS_GEN[purchaseDate.getMonth()]} ${purchaseDate.getFullYear()}`;
+
+      // Upływający czas od początku miesiąca (od 00:00:00:00 w górę do 30:00:00:00)
+      const elapsedMs = Math.min(durationMs, Math.max(0, now.getTime() - startOfPeriod.getTime()));
+      // Pozostały czas do końca 30 dni (czerwony licznik w dół do 00:00:00:00)
+      const remainingMs = Math.max(0, endOfPeriod.getTime() - now.getTime());
+
+      document.getElementById('val-elapsed').textContent = formatDuration(elapsedMs);
+      document.getElementById('red-countdown').textContent = formatDuration(remainingMs);
+    }
+
+    updateTicketDatesAndTimers();
+    setInterval(updateTicketDatesAndTimers, 1000);
+
+    function openView(viewId) {
+      document.querySelectorAll('.view').forEach((v) => {
+        v.classList.remove('active');
+      });
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (viewId === 'view-city') {
+        switchSubTab('komunikacja');
+      }
+    }
+
+    function switchSubTab(tabName) {
+      const btnKom = document.getElementById('tab-btn-komunikacja');
+      const btnHist = document.getElementById('tab-btn-historia');
+      const panelKom = document.getElementById('panel-komunikacja');
+      const panelHist = document.getElementById('panel-historia');
+      const topRightIcon = document.getElementById('city-top-right-icon');
+
+      if (tabName === 'historia') {
+        btnKom.classList.remove('active');
+        btnHist.classList.add('active');
+        panelKom.classList.remove('active');
+        panelHist.classList.add('active');
+        topRightIcon.innerHTML = `
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        `;
+      } else {
+        btnHist.classList.remove('active');
+        btnKom.classList.add('active');
+        panelHist.classList.remove('active');
+        panelKom.classList.add('active');
+        topRightIcon.innerHTML = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="13" width="4" height="8"></rect>
+            <rect x="9" y="7" width="4" height="14"></rect>
+            <rect x="15" y="10" width="4" height="11"></rect>
+            <circle cx="19" cy="6" r="3"></circle>
+          </svg>
+        `;
+      }
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js');
