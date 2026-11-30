@@ -1,0 +1,33 @@
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <title>Weryfikacja biletu ZDZiT</title>
+</head>
+<body style='font-size:3em'>
+  ZDZiT w Olsztynie<br/>
+  30-dniowy imienny ulgowy 50% - strefa 2<br/>
+  Cena: <b>50,00 PLN</b><br/>
+  Data zakupu: <span id="qr-purchase-date">30.11.2026r. 20:54:25</span><br/>
+  Data ważności: <b id="qr-valid-to" style='color:green;'>30.12.2026r.</b><br/>
+  Kod: 16687<br/>
+  Numer bieżący: 684421907<br/>
+
+  <script>
+    function pad2(num) {
+      return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+    }
+
+    function formatDate(date) {
+      return `${pad2(date.getDate())}.${pad2(date.getMonth() + 1)}.${date.getFullYear()}`;
+    }
+
+    const now = new Date();
+    const validToDate = new Date(now.getFullYear(), now.getMonth(), 30, 23, 59, 59, 0);
+    const purchaseDate = new Date(now.getFullYear(), now.getMonth(), 0, 20, 54, 25, 0);
+
+    document.getElementById('qr-purchase-date').textContent = `${formatDate(purchaseDate)}r. 20:54:25`;
+    document.getElementById('qr-valid-to').textContent = `${formatDate(validToDate)}r.`;
+  </script>
+</body>
+</html>
