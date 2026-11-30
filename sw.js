@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bilet-zdzit-v4';
+const CACHE_NAME = 'bilet-zdzit-v5';
 const ASSETS = [
   './',
   './index.html',
