@@ -34,11 +34,11 @@
       padding-right: env(safe-area-inset-right);
     }
 
-    /* Górny pasek nawigacji — zawsze na samej górze */
+    /* Górny pasek nawigacji — zawsze przyklejony u góry */
     .navbar {
       background: #1379FF;
       color: #ffffff;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px;
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -51,7 +51,7 @@
       background: none;
       border: none;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 500;
       cursor: pointer;
       padding: 4px 6px;
@@ -64,28 +64,21 @@
     }
 
     .back-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       margin-right: 6px;
     }
 
-    /* Jedyny obszar przewijany — navbar pozostaje nieruchomy nad nim */
+    /* Obszar przewijany z min-height: 0 */
     .scrollable-area {
-      flex: 1;
+      flex: 1 1 0;
+      min-height: 0;
       width: 100%;
-      overflow-y: auto;
+      overflow-y: scroll;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
       background-color: #ffffff;
-    }
-
-    .scrollable-area::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollable-area {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
     }
 
     .logo-ticker {
@@ -96,7 +89,7 @@
     }
 
     .moving-logo {
-      height: 34px;
+      height: 40px;
       width: auto;
       display: block;
       animation: moveLeftToRight 3.5s linear infinite;
@@ -117,12 +110,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 6px 16px 4px 16px;
+      padding: 12px 16px 8px 16px;
       background-color: #ffffff;
     }
 
     .qr-code {
-      width: min(44vw, 185px);
+      width: min(56vw, 230px);
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
@@ -133,45 +126,45 @@
     .timer-row {
       display: flex;
       justify-content: flex-end;
-      padding-top: 12px;
+      padding-top: 20px;
       padding-right: 12px;
-      padding-bottom: 4px;
+      padding-bottom: 10px;
       background-color: #ffffff;
     }
 
     .time-counter {
       color: #e11d48;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .ticket-details {
-      padding: 2px 14px 4px 12px;
+      padding: 4px 14px 6px 12px;
       text-align: left;
       background-color: #ffffff;
     }
 
     .ticket-details.bottom-part {
-      padding-top: 4px;
-      padding-bottom: 16px;
+      padding-top: 8px;
+      padding-bottom: 28px;
     }
 
     .detail-group {
-      margin-bottom: 7px;
+      margin-bottom: 14px;
     }
 
     .detail-label {
-      font-size: 12px;
+      font-size: 13px;
       color: #888888;
-      line-height: 1.2;
+      line-height: 1.3;
     }
 
     .detail-value {
-      font-size: 16px;
+      font-size: 18px;
       color: #111111;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.35;
     }
   </style>
 </head>
