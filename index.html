@@ -39,6 +39,7 @@
       width: 100%;
       height: 100%;
       flex-direction: column;
+      background-color: #ffffff;
     }
 
     .view.active {
@@ -188,11 +189,12 @@
       min-height: 0;
       overflow-y: auto;
       background-color: #ffffff;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .tab-panel {
       display: none;
+      background-color: #ffffff;
     }
 
     .tab-panel.active {
@@ -332,7 +334,7 @@
       overflow-y: scroll;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
       background-color: #ffffff;
     }
 
@@ -406,7 +408,11 @@
 
     .ticket-details.bottom-part {
       padding-top: 10px;
-      padding-bottom: 36px;
+      padding-bottom: 8px;
+    }
+
+    .ticket-details.bottom-part .detail-group:last-child {
+      margin-bottom: 0;
     }
 
     .detail-group {
@@ -702,14 +708,10 @@
 
     function updateTicketDatesAndTimers() {
       const now = new Date();
-      // Pierwszy dzień bieżącego miesiąca o 00:00:00
       const startOfPeriod = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
-      // Pełne 30 dni (30 * 24h) od 1. dnia miesiąca
       const durationMs = 30 * 24 * 60 * 60 * 1000;
       const endOfPeriod = new Date(startOfPeriod.getTime() + durationMs);
-      // Data kalendarzowa "ważny do" (30. dzień okresu)
       const validToDate = new Date(now.getFullYear(), now.getMonth(), 30, 23, 59, 59, 0);
-      // Dzień zakupu (ostatni dzień poprzedniego miesiąca, zgodny z "czas zakupu")
       const purchaseDate = new Date(now.getFullYear(), now.getMonth(), 0, 20, 54, 25, 0);
 
       const validFromStr = formatDate(startOfPeriod);
@@ -720,12 +722,10 @@
       document.getElementById('val-valid-to').textContent = validToStr;
       document.getElementById('val-purchased').textContent = `${formatDate(purchaseDate)}r. 20:54:25`;
 
-      // Dynamiczna data w zakładce Historia zgodna z datą zakupu na bilecie
       document.getElementById('history-sub-date').textContent = `ZDZiT w Olsztynie ${validToStr}`;
       document.getElementById('history-date-banner').textContent =
         `${purchaseDate.getDate()} ${POLISH_MONTHS_GEN[purchaseDate.getMonth()]} ${purchaseDate.getFullYear()}`;
 
-      // Górny licznik: od 00:00:00:00 w górę do 30:00:00:00 (czarny gdy != 0, czerwony gdy == 0)
       const elapsedMs = Math.min(durationMs, Math.max(0, now.getTime() - startOfPeriod.getTime()));
       const topCounterEl = document.getElementById('top-elapsed-counter');
       topCounterEl.textContent = formatDuration(elapsedMs);
@@ -735,7 +735,6 @@
         topCounterEl.classList.remove('is-zero');
       }
 
-      // Pole "czas ważności": od 30:00:00:00 w dół do 00:00:00:00
       const remainingMs = Math.max(0, endOfPeriod.getTime() - now.getTime());
       document.getElementById('val-remaining').textContent = formatDuration(remainingMs);
     }
