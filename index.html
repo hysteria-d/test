@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#1379FF">
+  <meta name="theme-color" content="#1665B8">
   <link rel="manifest" href="manifest.json">
   <title>Bilet ZDZiT</title>
   <style>
@@ -292,7 +292,7 @@
 
     /* ========== 3. EKRAN SZCZEGÓŁÓW BILETU ========== */
     .navbar {
-      background: #1665B8;
+      background-color: #1665B8;
       color: #ffffff;
       padding: calc(14px + env(safe-area-inset-top)) 16px 14px 16px;
       display: flex;
@@ -375,7 +375,6 @@
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
-      /* Powiększony o dodatkowe 10% względem poprzedniego scale(1.1) */
       transform: scale(1.26);
     }
 
@@ -389,10 +388,14 @@
     }
 
     .time-counter {
-      color: #e11d48;
+      color: #111111;
       font-size: 20px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+    }
+
+    .time-counter.is-zero {
+      color: #e11d48;
     }
 
     .ticket-details {
@@ -554,12 +557,12 @@
         </div>
 
         <div id="panel-historia" class="tab-panel">
-          <div id="history-date-banner" class="history-date-banner">30 listopada 2026</div>
+          <div id="history-date-banner" class="history-date-banner"></div>
           <button class="history-ticket-item" type="button" onclick="openView('view-ticket')">
             <div class="history-green-stripe"></div>
             <div class="history-ticket-body">
               <div class="history-title">30-dniowy imienny ulgowy 50% - strefa 2</div>
-              <div id="history-sub-date" class="history-sub">ZDZiT w Olsztynie 30.12.2026r.</div>
+              <div id="history-sub-date" class="history-sub"></div>
               <div class="history-price">50,00 PLN</div>
             </div>
           </button>
@@ -596,7 +599,7 @@
         </div>
 
         <div class="timer-row">
-          <span id="red-countdown" class="time-counter">30:00:00:00</span>
+          <span id="top-elapsed-counter" class="time-counter">00:00:00:00</span>
         </div>
 
         <div class="ticket-details">
@@ -617,17 +620,17 @@
 
           <div class="detail-group">
             <div class="detail-label">czas skasowania:</div>
-            <div id="val-stamped" class="detail-value">01.12.2026r.</div>
+            <div id="val-stamped" class="detail-value"></div>
           </div>
 
           <div class="detail-group">
             <div class="detail-label">czas ważności:</div>
-            <div id="val-elapsed" class="detail-value">00:00:00:00</div>
+            <div id="val-remaining" class="detail-value"></div>
           </div>
 
           <div class="detail-group">
             <div class="detail-label">ważny do:</div>
-            <div id="val-valid-to" class="detail-value">30.12.2026r.</div>
+            <div id="val-valid-to" class="detail-value"></div>
           </div>
 
           <div class="detail-group">
@@ -642,7 +645,7 @@
 
           <div class="detail-group">
             <div class="detail-label">ważny od:</div>
-            <div id="val-valid-from" class="detail-value">01.12.2026</div>
+            <div id="val-valid-from" class="detail-value"></div>
           </div>
 
           <div class="detail-group">
@@ -667,7 +670,7 @@
 
           <div class="detail-group">
             <div class="detail-label">czas zakupu:</div>
-            <div id="val-purchased" class="detail-value">30.11.2026r. 20:54:25</div>
+            <div id="val-purchased" class="detail-value"></div>
           </div>
         </div>
       </div>
@@ -704,9 +707,9 @@
       // Pełne 30 dni (30 * 24h) od 1. dnia miesiąca
       const durationMs = 30 * 24 * 60 * 60 * 1000;
       const endOfPeriod = new Date(startOfPeriod.getTime() + durationMs);
-      // Data kalendarzowa "ważny do" (30. dzień okresu, tj. +29 dni od 1. dnia miesiąca)
+      // Data kalendarzowa "ważny do" (30. dzień okresu)
       const validToDate = new Date(now.getFullYear(), now.getMonth(), 30, 23, 59, 59, 0);
-      // Dzień zakupu (dzień przed 1. dniem miesiąca)
+      // Dzień zakupu (ostatni dzień poprzedniego miesiąca, zgodny z "czas zakupu")
       const purchaseDate = new Date(now.getFullYear(), now.getMonth(), 0, 20, 54, 25, 0);
 
       const validFromStr = formatDate(startOfPeriod);
@@ -717,18 +720,24 @@
       document.getElementById('val-valid-to').textContent = validToStr;
       document.getElementById('val-purchased').textContent = `${formatDate(purchaseDate)}r. 20:54:25`;
 
-      // Aktualizacja dat w zakładce Historia
+      // Dynamiczna data w zakładce Historia zgodna z datą zakupu na bilecie
       document.getElementById('history-sub-date').textContent = `ZDZiT w Olsztynie ${validToStr}`;
       document.getElementById('history-date-banner').textContent =
         `${purchaseDate.getDate()} ${POLISH_MONTHS_GEN[purchaseDate.getMonth()]} ${purchaseDate.getFullYear()}`;
 
-      // Upływający czas od początku miesiąca (od 00:00:00:00 w górę do 30:00:00:00)
+      // Górny licznik: od 00:00:00:00 w górę do 30:00:00:00 (czarny gdy != 0, czerwony gdy == 0)
       const elapsedMs = Math.min(durationMs, Math.max(0, now.getTime() - startOfPeriod.getTime()));
-      // Pozostały czas do końca 30 dni (czerwony licznik w dół do 00:00:00:00)
-      const remainingMs = Math.max(0, endOfPeriod.getTime() - now.getTime());
+      const topCounterEl = document.getElementById('top-elapsed-counter');
+      topCounterEl.textContent = formatDuration(elapsedMs);
+      if (Math.floor(elapsedMs / 1000) === 0) {
+        topCounterEl.classList.add('is-zero');
+      } else {
+        topCounterEl.classList.remove('is-zero');
+      }
 
-      document.getElementById('val-elapsed').textContent = formatDuration(elapsedMs);
-      document.getElementById('red-countdown').textContent = formatDuration(remainingMs);
+      // Pole "czas ważności": od 30:00:00:00 w dół do 00:00:00:00
+      const remainingMs = Math.max(0, endOfPeriod.getTime() - now.getTime());
+      document.getElementById('val-remaining').textContent = formatDuration(remainingMs);
     }
 
     updateTicketDatesAndTimers();
@@ -753,6 +762,8 @@
       const panelKom = document.getElementById('panel-komunikacja');
       const panelHist = document.getElementById('panel-historia');
       const topRightIcon = document.getElementById('city-top-right-icon');
+
+      updateTicketDatesAndTimers();
 
       if (tabName === 'historia') {
         btnKom.classList.remove('active');
