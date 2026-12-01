@@ -19,7 +19,7 @@
 
     html, body {
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       background-color: #ffffff;
       overflow: hidden;
     }
@@ -103,14 +103,13 @@
     }
 
     .tiles-grid {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       min-height: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: 8px;
       padding: 8px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
       background-color: #ffffff;
     }
 
@@ -185,11 +184,10 @@
     }
 
     .sub-content {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       background-color: #ffffff;
-      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .tab-panel {
@@ -328,13 +326,13 @@
     }
 
     .scrollable-area {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       min-height: 0;
       width: 100%;
-      overflow-y: scroll;
+      overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: env(safe-area-inset-bottom);
+      padding-bottom: 0;
       background-color: #ffffff;
     }
 
@@ -408,7 +406,7 @@
 
     .ticket-details.bottom-part {
       padding-top: 10px;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
 
     .ticket-details.bottom-part .detail-group:last-child {
